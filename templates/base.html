@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ReviewGuard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+
+            <div class="brand-icon">
+                🛡
+            </div>
+
+            <div>
+                <h2>ReviewGuard</h2>
+                <span>AI Review Intelligence</span>
+            </div>
+
+        </div>
+
+
+        <div class="menu-title">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('home') }}"
+               class="{% if request.endpoint == 'home' %}active{% endif %}">
+                <span>▦</span>
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('analyze') }}"
+               class="{% if request.endpoint == 'analyze' %}active{% endif %}">
+                <span>⌕</span>
+                Analyze Review
+            </a>
+
+            <a href="{{ url_for('products') }}"
+               class="{% if request.endpoint == 'products' %}active{% endif %}">
+                <span>▣</span>
+                Products
+            </a>
+
+            <a href="{{ url_for('analytics') }}"
+               class="{% if request.endpoint == 'analytics' %}active{% endif %}">
+                <span>◩</span>
+                Analytics
+            </a>
+
+            <a href="{{ url_for('history') }}"
+               class="{% if request.endpoint == 'history' %}active{% endif %}">
+                <span>◷</span>
+                Review History
+            </a>
+
+            <a href="{{ url_for('my_reviews') }}"
+               class="{% if request.endpoint == 'my_reviews' %}active{% endif %}">
+                <span>👤</span>
+                My Reviews
+            </a>
+
+        </nav>
+
+
+        <div class="menu-title">
+            INFORMATION
+        </div>
+
+
+        <nav class="sidebar-menu">
+
+            <a href="{{ url_for('about') }}">
+                <span>ⓘ</span>
+                About Project
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="security-card">
+
+                <div class="security-icon">
+                    ✓
+                </div>
+
+                <div>
+                    <strong>System Secure</strong>
+                    <small>ML engine active</small>
+                </div>
+
+            </div>
+
+
+            <a href="{{ url_for('logout') }}"
+               class="logout">
+
+                <span>↪</span>
+                Logout
+
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div class="mobile-brand">
+                🛡 ReviewGuard
+            </div>
+
+            <div class="topbar-right">
+
+                <button class="notification">
+                    ♢
+                    <span></span>
+                </button>
+
+                <div class="user-profile">
+
+                    <div class="avatar">
+                        {{ username[0]|upper }}
+                    </div>
+
+                    <div class="user-info">
+
+                        <strong>{{ username }}</strong>
+
+                        <small>Administrator</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PAGE CONTENT -->
+
+        <section class="page-content">
+
+            {% block content %}
+
+            {% endblock %}
+
+        </section>
+
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

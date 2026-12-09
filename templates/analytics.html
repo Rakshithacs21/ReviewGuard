@@ -1,0 +1,776 @@
+{% extends "base.html" %} 
+ 
+{% block content %} 
+ 
+ 
+<div class="page-heading"> 
+ 
+    <div> 
+ 
+        <span class="eyebrow"> 
+            DATA INSIGHTS 
+        </span> 
+ 
+        <h1> 
+            Analytics 
+        </h1> 
+ 
+        <p> 
+            Understand your review detection performance 
+            and AI trust analysis. 
+        </p> 
+ 
+    </div> 
+ 
+</div> 
+ 
+ 
+{% set total = 
+    stats.get('total', 0) 
+    if stats else 0 
+%} 
+ 
+{% set genuine = 
+    stats.get('genuine', 0) 
+    if stats else 0 
+%} 
+ 
+{% set fake = 
+    stats.get('fake', 0) 
+    if stats else 0 
+%} 
+ 
+{% set genuine_percentage = 
+    stats.get('genuine_percentage', 0) 
+    if stats else 0 
+%} 
+ 
+{% set fake_percentage = 
+    stats.get('fake_percentage', 0) 
+    if stats else 0 
+%} 
+ 
+{% set average_trust = 
+    stats.get('average_trust', 0) 
+    if stats else 0 
+%} 
+ 
+ 
+<!-- ===================================================== 
+     ANALYTICS STAT CARDS 
+===================================================== --> 
+ 
+<div class="stats-grid"> 
+ 
+ 
+    <div class="stat-card"> 
+ 
+        <div class="stat-top"> 
+ 
+            <div class="stat-icon blue"> 
+                ◉ 
+            </div> 
+ 
+            <span class="stat-label"> 
+                TOTAL REVIEWS 
+            </span> 
+ 
+        </div> 
+ 
+        <h2> 
+            {{ total }} 
+        </h2> 
+ 
+        <p> 
+            Reviews analyzed 
+        </p> 
+ 
+    </div> 
+ 
+ 
+    <div class="stat-card"> 
+ 
+        <div class="stat-top"> 
+ 
+            <div class="stat-icon green"> 
+                ✓ 
+            </div> 
+ 
+            <span class="stat-label"> 
+                GENUINE 
+            </span> 
+ 
+        </div> 
+ 
+        <h2> 
+            {{ genuine }} 
+        </h2> 
+ 
+        <p> 
+            {{ genuine_percentage }}% 
+            of analyzed reviews 
+        </p> 
+ 
+    </div> 
+ 
+ 
+    <div class="stat-card"> 
+ 
+        <div class="stat-top"> 
+ 
+            <div class="stat-icon red"> 
+                ⚠ 
+            </div> 
+ 
+            <span class="stat-label"> 
+                FAKE 
+            </span> 
+ 
+        </div> 
+ 
+        <h2> 
+            {{ fake }} 
+        </h2> 
+ 
+        <p> 
+            {{ fake_percentage }}% 
+            of analyzed reviews 
+        </p> 
+ 
+    </div> 
+ 
+ 
+    <div class="stat-card"> 
+ 
+        <div class="stat-top"> 
+ 
+            <div class="stat-icon purple"> 
+                ◈ 
+            </div> 
+ 
+            <span class="stat-label"> 
+                AVG AI TRUST 
+            </span> 
+ 
+        </div> 
+ 
+        <h2> 
+            {{ average_trust }}% 
+        </h2> 
+ 
+        <p> 
+            Average review trust score 
+        </p> 
+ 
+    </div> 
+ 
+ 
+</div> 
+
+
+<!-- ===================================================== 
+     REVIEW DISTRIBUTION
+===================================================== --> 
+ 
+<div class="analytics-grid"> 
+ 
+ 
+    <div class="dashboard-card analytics-main"> 
+ 
+        <div class="card-header"> 
+ 
+            <div> 
+ 
+                <span class="eyebrow"> 
+                    REVIEW DISTRIBUTION 
+                </span> 
+ 
+                <h2> 
+                    Genuine vs Fake Reviews 
+                </h2> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+ 
+        <div class="big-stat"> 
+ 
+            <strong> 
+                {{ total }} 
+            </strong> 
+ 
+            <span> 
+                Total Reviews Analyzed 
+            </span> 
+ 
+        </div> 
+ 
+ 
+        <!-- GENUINE --> 
+ 
+        <div class="chart-row"> 
+ 
+            <div class="chart-label"> 
+                Genuine 
+            </div> 
+ 
+ 
+            <div class="chart-track"> 
+ 
+                <div 
+                    class="chart-fill genuine-fill" 
+                    data-width="{{ genuine_percentage }}" 
+                ></div> 
+ 
+            </div> 
+ 
+ 
+            <strong> 
+                {{ genuine_percentage }}% 
+            </strong> 
+ 
+        </div> 
+ 
+ 
+        <!-- FAKE --> 
+ 
+        <div class="chart-row"> 
+ 
+            <div class="chart-label"> 
+                Fake 
+            </div> 
+ 
+ 
+            <div class="chart-track"> 
+ 
+                <div 
+                    class="chart-fill fake-fill" 
+                    data-width="{{ fake_percentage }}" 
+                ></div> 
+ 
+            </div> 
+ 
+ 
+            <strong> 
+                {{ fake_percentage }}% 
+            </strong> 
+ 
+        </div> 
+ 
+ 
+    </div> 
+ 
+ 
+    <!-- ================================================= 
+         BAR GRAPH
+    ================================================= --> 
+ 
+    <div class="dashboard-card analytics-bar-card"> 
+ 
+        <span class="eyebrow"> 
+            REVIEW ANALYSIS 
+        </span> 
+ 
+        <h2> 
+            Genuine vs Fake 
+        </h2> 
+ 
+        <p class="graph-description"> 
+            Comparison of genuine and fake reviews 
+            detected by the AI model. 
+        </p> 
+ 
+ 
+        <div class="analytics-bar-chart"> 
+ 
+ 
+            <!-- GENUINE BAR --> 
+ 
+            <div class="analytics-bar-item"> 
+ 
+                <div class="bar-value"> 
+                    {{ genuine }} 
+                </div> 
+ 
+                <div 
+                    class="analytics-column genuine-column" 
+                    data-height="{{ genuine_percentage }}" 
+                ></div> 
+ 
+                <span> 
+                    Genuine 
+                </span> 
+ 
+                <strong> 
+                    {{ genuine_percentage }}% 
+                </strong> 
+ 
+            </div> 
+ 
+ 
+            <!-- FAKE BAR --> 
+ 
+            <div class="analytics-bar-item"> 
+ 
+                <div class="bar-value"> 
+                    {{ fake }} 
+                </div> 
+ 
+                <div 
+                    class="analytics-column fake-column" 
+                    data-height="{{ fake_percentage }}" 
+                ></div> 
+ 
+                <span> 
+                    Fake 
+                </span> 
+ 
+                <strong> 
+                    {{ fake_percentage }}% 
+                </strong> 
+ 
+            </div> 
+ 
+ 
+        </div> 
+ 
+ 
+    </div> 
+ 
+ 
+</div> 
+ 
+ 
+<!-- ===================================================== 
+     AI TRUST 
+===================================================== --> 
+ 
+<div 
+    class="dashboard-card" 
+    style="margin-top: 24px;" 
+> 
+ 
+    <span class="eyebrow"> 
+        AI TRUST MONITOR 
+    </span> 
+ 
+    <h2> 
+        Average Trust Score 
+    </h2> 
+ 
+ 
+    <div class="circles-row">
+
+        <div class="analytics-trust-circle"
+             style="background: radial-gradient(circle at center, white 60%, transparent 61%), conic-gradient(#315efb 0deg, #315efb {{ average_trust * 3.6 }}deg, #e9edf5 {{ average_trust * 3.6 }}deg);">
+
+            <strong>
+                {{ average_trust }}%
+            </strong>
+
+            <span>
+                AI Trust
+            </span>
+
+        </div>
+
+        <div class="analytics-trust-circle"
+             style="background: radial-gradient(circle at center, white 60%, transparent 61%), conic-gradient(#ff5c5c 0deg, #ff5c5c {{ average_fake_probability * 3.6 }}deg, #e9edf5 {{ average_fake_probability * 3.6 }}deg);">
+
+            <strong>
+                {{ average_fake_probability }}%
+            </strong>
+
+            <span>
+                AI Fake Detection
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <p class="graph-description"> 
+ 
+        These scores represent the average probability that 
+        analyzed reviews were classified as genuine versus fake. 
+ 
+    </p> 
+ 
+</div> 
+ 
+ 
+<!-- ===================================================== 
+     PROBABILITY GRAPH 
+===================================================== --> 
+ 
+<div 
+    class="dashboard-card" 
+    style="margin-top: 24px;" 
+> 
+ 
+    <div class="card-header"> 
+ 
+        <div> 
+ 
+            <span class="eyebrow"> 
+                AI PROBABILITY GRAPH 
+            </span> 
+ 
+            <h2> 
+                Genuine vs Fake Probability 
+            </h2> 
+ 
+        </div> 
+ 
+    </div> 
+ 
+ 
+    <p class="graph-description"> 
+ 
+        Each bar represents the AI prediction probability 
+        for a recently analyzed review. 
+ 
+    </p> 
+ 
+ 
+    {% if graph_labels %} 
+ 
+ 
+    <div class="review-probability-chart"> 
+ 
+ 
+        {% for label in graph_labels %} 
+ 
+        <div class="review-chart-item"> 
+ 
+ 
+            <div class="review-chart-title"> 
+ 
+                <span> 
+                    {{ label }} 
+                </span> 
+ 
+            </div> 
+ 
+ 
+            <div class="review-chart-bars"> 
+ 
+ 
+                <div class="review-chart-row"> 
+ 
+                    <span class="chart-small-label"> 
+                        Genuine 
+                    </span> 
+ 
+ 
+                    <div class="chart-track"> 
+ 
+                        <div 
+                            class="chart-fill genuine-fill" 
+                            data-width="{{ graph_genuine[loop.index0] }}" 
+                        ></div> 
+ 
+                    </div> 
+ 
+ 
+                    <strong> 
+                        {{ graph_genuine[loop.index0] }}% 
+                    </strong> 
+ 
+                </div> 
+ 
+ 
+                <div class="review-chart-row"> 
+ 
+                    <span class="chart-small-label"> 
+                        Fake 
+                    </span> 
+ 
+ 
+                    <div class="chart-track"> 
+ 
+                        <div 
+                            class="chart-fill fake-fill" 
+                            data-width="{{ graph_fake[loop.index0] }}" 
+                        ></div> 
+ 
+                    </div> 
+ 
+ 
+                    <strong> 
+                        {{ graph_fake[loop.index0] }}% 
+                    </strong> 
+ 
+                </div> 
+ 
+ 
+            </div> 
+ 
+ 
+        </div> 
+ 
+        {% endfor %} 
+ 
+ 
+    </div> 
+ 
+ 
+    {% else %} 
+ 
+    <div class="empty-state"> 
+ 
+        <div> 
+            ◩ 
+        </div> 
+ 
+        <h3> 
+            No graph data yet 
+        </h3> 
+ 
+        <p> 
+            Analyze some reviews to generate 
+            the AI probability graph. 
+        </p> 
+ 
+    </div> 
+ 
+    {% endif %} 
+ 
+</div> 
+ 
+ 
+<!-- ===================================================== 
+     ML ENGINE 
+===================================================== --> 
+ 
+<div 
+    class="dashboard-card" 
+    style="margin-top: 24px;" 
+> 
+ 
+    <span class="eyebrow"> 
+        ML ENGINE 
+    </span> 
+ 
+    <h2> 
+        Detection Technology 
+    </h2> 
+ 
+ 
+    <div class="technology"> 
+ 
+ 
+        <div class="technology-item"> 
+ 
+            <span> 
+                01 
+            </span> 
+ 
+            <div> 
+ 
+                <strong> 
+                    TF-IDF 
+                </strong> 
+ 
+                <p> 
+                    Text feature extraction 
+                </p> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+ 
+        <div class="technology-item"> 
+ 
+            <span> 
+                02 
+            </span> 
+ 
+            <div> 
+ 
+                <strong> 
+                    Logistic Regression 
+                </strong> 
+ 
+                <p> 
+                    Binary classification 
+                </p> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+ 
+        <div class="technology-item"> 
+ 
+            <span> 
+                03 
+            </span> 
+ 
+            <div> 
+ 
+                <strong> 
+                    Probability Analysis 
+                </strong> 
+ 
+                <p> 
+                    Genuine and fake prediction probabilities 
+                </p> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+ 
+        <div class="technology-item"> 
+ 
+            <span> 
+                04 
+            </span> 
+ 
+            <div> 
+ 
+                <strong> 
+                    AI Trust Score 
+                </strong> 
+ 
+                <p> 
+                    Genuine probability converted into 
+                    an easy-to-understand trust score 
+                </p> 
+ 
+            </div> 
+ 
+        </div> 
+ 
+ 
+    </div> 
+ 
+</div> 
+
+
+<!-- =====================================================
+     REVIEW GROWTH (RISING GRAPH)
+===================================================== -->
+
+<!-- =====================================================
+     REVIEW GROWTH (LINE GRAPH)
+===================================================== -->
+
+<div
+    class="dashboard-card"
+    style="margin-top: 24px;"
+>
+
+    <span class="eyebrow">
+        SYSTEM GROWTH
+    </span>
+
+    <h2>
+        Reviews Analyzed Over Time
+    </h2>
+
+    <p class="graph-description">
+        Cumulative number of reviews analyzed by the system,
+        showing usage growth over successive reviews.
+    </p>
+
+    {% if growth_labels %}
+
+    <canvas id="growthChart" height="90"></canvas>
+
+    {% else %}
+
+    <div class="empty-state">
+        <div>◩</div>
+        <h3>No growth data yet</h3>
+        <p>Analyze some reviews to see the growth trend.</p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+{% if growth_labels %}
+const growthCtx = document.getElementById('growthChart').getContext('2d');
+
+new Chart(growthCtx, {
+    type: 'line',
+    data: {
+        labels: {{ growth_labels | tojson }},
+        datasets: [{
+            label: 'Total Reviews Analyzed',
+            data: {{ growth_values | tojson }},
+            borderColor: '#315efb',
+            backgroundColor: 'rgba(49, 94, 251, 0.12)',
+            fill: true,
+            tension: 0.3,
+            pointRadius: 4,
+            pointBackgroundColor: '#315efb'
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: {
+            legend: { display: false }
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                ticks: { stepSize: 1 }
+            }
+        }
+    }
+});
+{% endif %}
+</script>
+ 
+ 
+<script> 
+ 
+document 
+    .querySelectorAll("[data-width]") 
+    .forEach(function (element) { 
+ 
+        const value = 
+            Number(element.dataset.width) || 0; 
+ 
+        element.style.width = 
+            Math.min( 
+                Math.max(value, 0), 
+                100 
+            ) + "%"; 
+ 
+    }); 
+
+
+/* =====================================================
+   BAR GRAPH HEIGHT
+===================================================== */
+
+document
+    .querySelectorAll("[data-height]")
+    .forEach(function (element) {
+
+        const value =
+            Number(element.dataset.height) || 0;
+
+        element.style.height =
+            Math.max(
+                Math.min(value, 100),
+                5
+            ) + "%";
+
+    });
+ 
+</script> 
+ 
+ 
+{% endblock %}

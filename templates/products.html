@@ -1,0 +1,657 @@
+```html
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+    <div>
+        <span class="eyebrow">PRODUCT INTELLIGENCE</span>
+
+        <h1>Products</h1>
+
+        <p>
+            Monitor product review quality and trust levels.
+        </p>
+    </div>
+</div>
+
+
+<div class="product-grid">
+
+    {% if products %}
+
+        {% for product in products %}
+
+        <div class="product-modern-card">
+
+            <!-- =========================
+                 PRODUCT IMAGE
+            ========================== -->
+
+            <div class="product-image">
+
+                {% if product.name == "iPhone 15" %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?auto=format&fit=crop&w=1200&q=90"
+                        alt="iPhone 15"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=1200&q=90';"
+                    >
+
+                {% elif product.name == "HP Pavilion" %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=1200&q=90"
+                        alt="HP Pavilion Laptop"
+                        onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1531297484001-80022131f5a1?auto=format&fit=crop&w=1200&q=90';"
+                    >
+
+                {% elif product.name == "boAt Headphones" %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=90"
+                        alt="boAt Headphones"
+                    >
+
+                {% elif product.name == "Samsung Galaxy S24" %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=1200&q=90"
+                        alt="Samsung Galaxy S24"
+                    >
+
+                {% elif product.name == "Sony WH-1000XM5" %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1546435770-a3e426bf472b?auto=format&fit=crop&w=1200&q=90"
+                        alt="Sony WH-1000XM5"
+                    >
+
+                {% elif product.name == "Dell Inspiron" %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1593642532400-2682810df593?auto=format&fit=crop&w=1200&q=90"
+                        alt="Dell Inspiron"
+                    >
+
+                {% else %}
+
+                    <img
+                        src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=90"
+                        alt="{{ product.name|default('Product') }}"
+                    >
+
+                {% endif %}
+
+
+                <!-- STATUS -->
+
+                <span class="product-status">
+                    <span class="status-dot">●</span>
+                    Monitored
+                </span>
+
+            </div>
+
+
+            <!-- =========================
+                 CATEGORY
+            ========================== -->
+
+            <span class="product-category">
+                {{ product.category|default('General') }}
+            </span>
+
+
+            <!-- =========================
+                 PRODUCT NAME
+            ========================== -->
+
+            <h2>
+                {{ product.name|default('Unnamed Product') }}
+            </h2>
+
+
+            <!-- =========================
+                 PRICE
+            ========================== -->
+
+            <div class="product-price">
+                {{ product.price|default('Price unavailable') }}
+            </div>
+
+
+            <!-- =========================
+                 TRUST SCORE
+            ========================== -->
+
+            {% set trust = product.trust|default(0, true) %}
+            {% set review_count = product.review_count|default(0, true) %}
+
+            <div class="product-trust">
+
+                <div class="trust-heading">
+
+                    <span>
+                        Trust Score
+                    </span>
+
+                    {% if review_count > 0 %}
+
+                        <strong>
+                            {{ trust }}%
+                        </strong>
+
+                    {% else %}
+
+                        <strong>
+                            —
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+                {% if review_count > 0 %}
+
+                    <div class="trust-bar">
+
+                        <div
+                            class="trust-fill"
+                            data-width="{{ trust }}">
+                        </div>
+
+                    </div>
+
+                    <div style="font-size:12px;color:#8b8fa3;margin-top:4px;">
+                        Based on {{ review_count }} review{{ 's' if review_count != 1 else '' }}
+                    </div>
+
+                {% else %}
+
+                    <div style="font-size:13px;color:#8b8fa3;margin-top:4px;">
+                        No reviews yet
+                    </div>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- =========================
+                 ANALYZE BUTTON
+            ========================== -->
+
+            <a
+                href="{{ url_for('analyze') }}"
+                class="product-button">
+                Analyze Reviews →
+            </a>
+
+
+        </div>
+
+        {% endfor %}
+
+
+    {% else %}
+
+        <!-- =========================
+             EMPTY STATE
+        ========================== -->
+
+        <div class="dashboard-card empty-state">
+
+            <div class="product-image">
+
+                <img
+                    src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=90"
+                    alt="Product"
+                >
+
+            </div>
+
+
+            <h3>
+                No products available
+            </h3>
+
+
+            <p>
+                Products will appear here once they are added.
+            </p>
+
+
+            <!-- FIXED LINK -->
+
+            <a
+                href="{{ url_for('analyze') }}"
+                class="primary-button">
+                Start Analysis
+            </a>
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+
+<!-- =========================
+     TRUST BAR SCRIPT
+========================== -->
+
+<script>
+
+document.querySelectorAll("[data-width]").forEach(function(element) {
+
+    const value = Number(element.dataset.width) || 0;
+
+    const safeValue = Math.min(
+        Math.max(value, 0),
+        100
+    );
+
+    element.style.width = safeValue + "%";
+
+});
+
+</script>
+
+
+<style>
+
+/* =========================================
+   PRODUCT GRID
+========================================= */
+
+.product-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 28px;
+
+    width: 100%;
+
+}
+
+
+/* =========================================
+   PRODUCT CARD
+========================================= */
+
+.product-modern-card {
+
+    background: #ffffff;
+
+    border: 1px solid #e3e7ef;
+
+    border-radius: 20px;
+
+    padding: 22px;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, 0.05);
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+
+    min-width: 0;
+
+}
+
+
+.product-modern-card:hover {
+
+    transform: translateY(-5px);
+
+    box-shadow:
+        0 16px 38px rgba(0, 0, 0, 0.09);
+
+}
+
+
+/* =========================================
+   LARGE PRODUCT IMAGE BOX
+========================================= */
+
+.product-image {
+
+    width: 100%;
+
+    height: 300px;
+
+    background: #f4f6fa;
+
+    border-radius: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    overflow: hidden;
+
+    position: relative;
+
+    margin-bottom: 24px;
+
+}
+
+
+/* =========================================
+   ACTUAL PRODUCT IMAGE
+========================================= */
+
+.product-image img {
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: contain;
+
+    padding: 12px;
+
+    display: block;
+
+}
+
+
+/* =========================================
+   MONITORED STATUS
+========================================= */
+
+.product-status {
+
+    position: absolute;
+
+    top: 15px;
+
+    right: 15px;
+
+    background: #e8f8f2;
+
+    color: #159570;
+
+    padding: 8px 13px;
+
+    border-radius: 25px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+
+    white-space: nowrap;
+
+}
+
+
+.status-dot {
+
+    font-size: 11px;
+
+    margin-right: 3px;
+
+}
+
+
+/* =========================================
+   CATEGORY
+========================================= */
+
+.product-category {
+
+    display: block;
+
+    color: #4169d8;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    text-transform: uppercase;
+
+    letter-spacing: 0.3px;
+
+    margin-bottom: 8px;
+
+}
+
+
+/* =========================================
+   PRODUCT NAME
+========================================= */
+
+.product-modern-card h2 {
+
+    margin:
+        0 0 8px 0;
+
+    font-size: 25px;
+
+    line-height: 1.2;
+
+    color: #172033;
+
+}
+
+
+/* =========================================
+   PRICE
+========================================= */
+
+.product-price {
+
+    font-size: 19px;
+
+    font-weight: 600;
+
+    color: #596273;
+
+    margin-bottom: 26px;
+
+}
+
+
+/* =========================================
+   TRUST SECTION
+========================================= */
+
+.product-trust {
+
+    margin-bottom: 26px;
+
+}
+
+
+.trust-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    margin-bottom: 10px;
+
+}
+
+
+.trust-heading span {
+
+    color: #737b8c;
+
+    font-size: 14px;
+
+}
+
+
+.trust-heading strong {
+
+    color: #172033;
+
+    font-size: 14px;
+
+}
+
+
+/* =========================================
+   TRUST BAR
+========================================= */
+
+.trust-bar {
+
+    width: 100%;
+
+    height: 8px;
+
+    background: #edf0f5;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+
+}
+
+
+.trust-fill {
+
+    height: 100%;
+
+    width: 0;
+
+    background: #20a879;
+
+    border-radius: 10px;
+
+    transition: width 0.5s ease;
+
+}
+
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.product-button {
+
+    display: block;
+
+    width: 100%;
+
+    box-sizing: border-box;
+
+    text-align: center;
+
+    padding: 14px;
+
+    border: 1px solid #dfe3ea;
+
+    border-radius: 12px;
+
+    color: #4169d8;
+
+    background: #ffffff;
+
+    text-decoration: none;
+
+    font-weight: 600;
+
+    transition:
+        background 0.2s ease,
+        border-color 0.2s ease;
+
+}
+
+
+.product-button:hover {
+
+    background: #f5f7ff;
+
+    border-color: #cfd7f5;
+
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.empty-state {
+
+    grid-column: 1 / -1;
+
+    text-align: center;
+
+    padding: 30px;
+
+}
+
+
+.empty-state .product-image {
+
+    max-width: 500px;
+
+    margin-left: auto;
+
+    margin-right: auto;
+
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .product-grid {
+
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+    }
+
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+
+    .product-grid {
+
+        grid-template-columns: 1fr;
+
+        gap: 20px;
+
+    }
+
+
+    .product-image {
+
+        height: 300px;
+
+    }
+
+
+    .product-modern-card h2 {
+
+        font-size: 23px;
+
+    }
+
+}
+
+</style>
+
+{% endblock %}

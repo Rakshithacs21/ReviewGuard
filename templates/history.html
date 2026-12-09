@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="page-heading">
+
+    <div>
+
+        <span class="eyebrow">
+            AUDIT LOG
+        </span>
+
+        <h1>
+            Review History
+        </h1>
+
+        <p>
+            Complete record of analyzed customer reviews.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-card">
+
+
+{% if history %}
+
+
+<div class="table-container">
+
+<table>
+
+
+<thead>
+
+<tr>
+
+    <th>
+        PRODUCT
+    </th>
+
+    <th>
+        REVIEW
+    </th>
+
+    <th>
+        CLASSIFICATION
+    </th>
+
+    <th>
+        TRUST SCORE
+    </th>
+
+    <th>
+        GENUINE
+    </th>
+
+    <th>
+        FAKE
+    </th>
+
+    <th>
+        DATE
+    </th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+{% for item in history %}
+
+
+<tr>
+
+
+<td>
+
+    <strong>
+        {{ item.product }}
+    </strong>
+
+</td>
+
+
+<td class="review-text">
+
+    {{ item.review }}
+
+</td>
+
+
+<td>
+
+{% if item.prediction == "Fake" %}
+
+<span class="badge fake">
+    ● Fake
+</span>
+
+{% else %}
+
+<span class="badge genuine">
+    ● Genuine
+</span>
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+<strong>
+    {{ item.trust }}%
+</strong>
+
+</td>
+
+
+<td>
+
+<span class="history-probability genuine-text">
+
+    {{ item.genuine_probability }}%
+
+</span>
+
+</td>
+
+
+<td>
+
+<span class="history-probability fake-text">
+
+    {{ item.fake_probability }}%
+
+</span>
+
+</td>
+
+
+<td>
+
+    {{ item.date }}
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</tbody>
+
+</table>
+
+</div>
+
+
+{% else %}
+
+
+<div class="empty-state">
+
+    <div>
+        ◷
+    </div>
+
+    <h3>
+        No review history
+    </h3>
+
+    <p>
+        Your analyzed reviews will appear here.
+    </p>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+{% endblock %}

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>ReviewGuard | Login</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <link rel="preconnect"
+          href="https://fonts.googleapis.com">
+
+    <link rel="preconnect"
+          href="https://fonts.gstatic.com"
+          crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+</head>
+
+
+<body class="login-page">
+
+
+<!-- LEFT BRANDING -->
+
+<section class="login-brand-section">
+
+    <div class="login-brand">
+
+
+        <!-- LOGO -->
+
+        <div class="login-brand-logo">
+
+            <div class="login-brand-logo-icon">
+                🛡
+            </div>
+
+            <strong>
+                ReviewGuard
+            </strong>
+
+        </div>
+
+
+        <!-- TITLE -->
+
+        <h1>
+
+            Trust what you read.<br>
+
+            <span>
+                Detect what you shouldn't.
+            </span>
+
+        </h1>
+
+
+        <!-- DESCRIPTION -->
+
+        <p class="login-brand-description">
+
+            An AI-powered product review intelligence platform
+            designed to identify suspicious reviews and help
+            customers make safer purchasing decisions.
+
+        </p>
+
+
+        <!-- FEATURES -->
+
+        <div class="login-features">
+
+
+            <div class="login-feature">
+
+                <strong>
+                    ✦ AI Detection
+                </strong>
+
+                <span>
+                    Machine learning powered
+                </span>
+
+            </div>
+
+
+            <div class="login-feature">
+
+                <strong>
+                    ◈ Trust Scoring
+                </strong>
+
+                <span>
+                    Confidence-based results
+                </span>
+
+            </div>
+
+
+            <div class="login-feature">
+
+                <strong>
+                    ✓ Smart Monitoring
+                </strong>
+
+                <span>
+                    Review intelligence
+                </span>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- LOGIN SECTION -->
+
+<section class="login-form-section">
+
+    <div class="login-card">
+
+
+        <!-- LABEL -->
+
+        <span>
+            SECURE ACCESS
+        </span>
+
+
+        <!-- HEADING -->
+
+        <h2>
+            Welcome back
+        </h2>
+
+
+        <!-- DESCRIPTION -->
+
+        <p class="login-card-description">
+
+            Enter your username and password
+            to access your ReviewGuard dashboard.
+
+        </p>
+
+
+        <!-- LOGIN FORM -->
+
+        <form method="POST"
+              action="{{ url_for('login') }}"
+              class="login-form">
+
+
+            <!-- USERNAME -->
+
+            <label for="username">
+                Username
+            </label>
+
+            <div class="login-input">
+
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="Enter your username"
+                    autocomplete="username"
+                    required>
+
+            </div>
+
+
+            <!-- PASSWORD -->
+
+            <label for="password">
+                Password
+            </label>
+
+            <div class="login-input">
+
+                <input
+                    type="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    autocomplete="current-password"
+                    required>
+
+            </div>
+
+
+            <!-- OPTIONS -->
+
+            <div class="login-options">
+
+                <label>
+
+                    <input
+                        type="checkbox"
+                        name="remember">
+
+                    Remember me
+
+                </label>
+
+                <span>
+                    Secure login
+                </span>
+
+            </div>
+
+
+            <!-- ERROR MESSAGE -->
+
+            {% if error %}
+
+            <div class="login-error">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <!-- LOGIN BUTTON -->
+
+            <button
+                type="submit"
+                class="login-submit">
+
+                Sign In →
+
+            </button>
+
+
+        </form>
+
+
+        <!-- INFORMATION -->
+
+               <div class="demo-login">
+
+            <strong>
+                New user?
+            </strong>
+
+            <a href="{{ url_for('signup') }}" style="color: inherit; text-decoration: underline;">
+                Create an account
+            </a>
+
+        </div> 
+
+
+    </div>
+
+</section>
+
+
+</body>
+
+</html>

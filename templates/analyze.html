@@ -1,0 +1,803 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+
+        <span class="eyebrow">
+            AI PRODUCT VERIFICATION
+        </span>
+
+        <h1>
+            Product Authenticity Analyzer
+        </h1>
+
+        <p>
+            Analyze customer reviews using machine learning
+            to identify potentially genuine or suspicious reviews.
+        </p>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     INPUT SECTION
+===================================================== -->
+
+<div class="analysis-page-grid">
+
+
+    <!-- ANALYSIS FORM -->
+
+    <div class="dashboard-card">
+
+        <div class="card-header">
+
+            <div>
+
+                <span class="eyebrow">
+                    PRODUCT ANALYSIS
+                </span>
+
+                <h2>
+                    Check Product Authenticity
+                </h2>
+
+            </div>
+
+            <div class="mini-icon">
+                🔍
+            </div>
+
+        </div>
+
+
+        <form
+            method="POST"
+            action="{{ url_for('analyze') }}"
+            class="review-form"
+        >
+
+
+            <!-- PRODUCT -->
+
+            <label for="product">
+                Select Product
+            </label>
+
+
+            <select
+                name="product"
+                id="product"
+                required
+            >
+
+                <option
+                    value=""
+                    disabled
+                    selected
+                >
+                    Choose a product
+                </option>
+
+                <option value="iPhone 15">
+                    📱 iPhone 15
+                </option>
+
+                <option value="HP Pavilion">
+                    💻 HP Pavilion
+                </option>
+
+                <option value="boAt Headphones">
+                    🎧 boAt Headphones
+                </option>
+
+                <option value="Samsung Galaxy S24">
+                    📱 Samsung Galaxy S24
+                </option>
+
+                <option value="Sony WH-1000XM5">
+                    🎵 Sony WH-1000XM5
+                </option>
+
+                <option value="Dell Inspiron">
+                    💻 Dell Inspiron
+                </option>
+
+            </select>
+
+
+            <!-- REVIEW -->
+
+            <label for="reviewText">
+                Product Review / Details
+            </label>
+
+
+            <textarea
+                name="review"
+                id="reviewText"
+                maxlength="1000"
+                placeholder="Enter the customer review or product-related information here..."
+                required
+            ></textarea>
+
+
+            <!-- CHARACTER COUNT -->
+
+            <div class="character-count">
+
+                <span>
+                    ML engine analyzes language patterns using TF-IDF.
+                </span>
+
+                <span>
+                    <b id="charCount">0</b>/1000
+                </span>
+
+            </div>
+
+
+            {% if error %}
+
+            <div class="login-error">
+
+                {{ error }}
+
+            </div>
+
+            {% endif %}
+
+
+            <button
+                type="submit"
+                class="primary-button analyze-button"
+            >
+
+                🔍 Analyze Product
+
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <!-- PROCESS -->
+
+    <div class="dashboard-card process-card">
+
+        <span class="eyebrow">
+            DETECTION PROCESS
+        </span>
+
+        <h2>
+            AI Authenticity Detection
+        </h2>
+
+
+        <div class="pipeline">
+
+
+            <div class="pipeline-step">
+
+                <div class="pipeline-number">
+                    01
+                </div>
+
+                <div>
+
+                    <strong>
+                        Product Selection
+                    </strong>
+
+                    <p>
+                        Select the product you want to analyze.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="pipeline-line"></div>
+
+
+            <div class="pipeline-step">
+
+                <div class="pipeline-number">
+                    02
+                </div>
+
+                <div>
+
+                    <strong>
+                        Review Processing
+                    </strong>
+
+                    <p>
+                        Customer review text is collected and processed.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="pipeline-line"></div>
+
+
+            <div class="pipeline-step">
+
+                <div class="pipeline-number">
+                    03
+                </div>
+
+                <div>
+
+                    <strong>
+                        Stage 1: Fake Detection (94.8%)
+                    </strong>
+
+                    <p>
+                        TF-IDF & stylometry analyzed with Tuned Logistic Regression.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="pipeline-line"></div>
+
+
+            <div class="pipeline-step">
+
+                <div class="pipeline-number">
+                    04
+                </div>
+
+                <div>
+
+                    <strong>
+                        Stage 2: BERT Opinion Mining
+                    </strong>
+
+                    <p>
+                        Verified genuine reviews analyzed by BERT for sentiment polarity.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+{% if result %}
+
+
+<div
+    class="result-card
+    {% if result.status == 'Fake' %}
+        result-fake
+    {% else %}
+        result-genuine
+    {% endif %}"
+>
+
+
+    <div class="result-icon">
+
+        {% if result.status == "Fake" %}
+
+            ⚠
+
+        {% else %}
+
+            ✓
+
+        {% endif %}
+
+    </div>
+
+
+    <div class="result-main">
+
+        {% if result.status == "Fake" %}
+
+            <span class="result-label">
+                SUSPICIOUS RESULT
+            </span>
+
+            <h2>
+                🔴 Potentially Fake / Suspicious
+            </h2>
+
+            <p>
+                The machine learning model detected patterns
+                associated with potentially fake or suspicious reviews.
+            </p>
+
+        {% else %}
+
+            <span class="result-label">
+                AUTHENTICITY CHECK PASSED
+            </span>
+
+            <h2>
+                🟢 Likely Genuine
+            </h2>
+
+            <p>
+                The machine learning model classified the submitted
+                review as likely genuine based on learned language patterns.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- TRUST SCORE -->
+
+    <div class="result-score">
+
+        <strong>
+            {{ result.trust }}%
+        </strong>
+
+        <span>
+            AI Trust Score
+        </span>
+
+        <small>
+            {{ result.trust_level }} Trust
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     AI PROBABILITY SECTION
+===================================================== -->
+
+<div class="ai-result-grid">
+
+
+    <!-- TRUST SCORE CARD -->
+
+    <div class="dashboard-card ai-trust-card">
+
+        <span class="eyebrow">
+            AI TRUST ANALYSIS
+        </span>
+
+        <h2>
+            Review Trust Score
+        </h2>
+
+
+        <div class="trust-score-large">
+
+            <strong>
+                {{ result.trust }}%
+            </strong>
+
+            <span>
+                {{ result.trust_level }} Trust
+            </span>
+
+        </div>
+
+
+        <div class="trust-score-progress">
+
+            <div
+                class="trust-score-fill"
+                data-width="{{ result.trust }}"
+            ></div>
+
+        </div>
+
+
+        <p class="trust-explanation">
+
+            The AI Trust Score represents the probability
+            that the submitted review is genuine.
+
+        </p>
+
+    </div>
+
+
+    <!-- PROBABILITY GRAPH -->
+
+    <div class="dashboard-card probability-card">
+
+        <span class="eyebrow">
+            AI PROBABILITY
+        </span>
+
+        <h2>
+            Genuine vs Fake
+        </h2>
+
+
+        <p class="graph-description">
+            Prediction probabilities generated by the trained
+            Logistic Regression model.
+        </p>
+
+
+        <!-- GENUINE -->
+
+        <div class="probability-row">
+
+            <div class="probability-heading">
+
+                <span>
+                    🟢 Genuine
+                </span>
+
+                <strong>
+                    {{ result.genuine_probability }}%
+                </strong>
+
+            </div>
+
+
+            <div class="probability-track">
+
+                <div
+                    class="probability-fill genuine-probability"
+                    data-width="{{ result.genuine_probability }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- FAKE -->
+
+        <div class="probability-row">
+
+            <div class="probability-heading">
+
+                <span>
+                    🔴 Fake
+                </span>
+
+                <strong>
+                    {{ result.fake_probability }}%
+                </strong>
+
+            </div>
+
+
+            <div class="probability-track">
+
+                <div
+                    class="probability-fill fake-probability"
+                    data-width="{{ result.fake_probability }}"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SIMPLE BAR GRAPH -->
+
+        <div class="simple-graph">
+
+            <div class="graph-bar-column">
+
+                <div
+                    class="graph-bar genuine-bar"
+                    data-height="{{ result.genuine_probability }}"
+                ></div>
+
+                <span>
+                    Genuine
+                </span>
+
+            </div>
+
+
+            <div class="graph-bar-column">
+
+                <div
+                    class="graph-bar fake-bar"
+                    data-height="{{ result.fake_probability }}"
+                ></div>
+
+                <span>
+                    Fake
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- =====================================================
+     RESULT DETAILS
+===================================================== -->
+
+<div class="result-details">
+
+
+    <div>
+
+        <span>
+            PRODUCT
+        </span>
+
+        <strong>
+            {{ result.product }}
+        </strong>
+
+    </div>
+
+
+    <div>
+
+        <span>
+            CLASSIFICATION
+        </span>
+
+        <strong>
+
+            {% if result.status == "Fake" %}
+
+                Suspicious
+
+            {% else %}
+
+                Likely Genuine
+
+            {% endif %}
+
+        </strong>
+
+    </div>
+
+
+    <div>
+
+        <span>
+            ML CONFIDENCE
+        </span>
+
+        <strong>
+            {{ result.confidence }}%
+        </strong>
+
+    </div>
+
+
+    <div>
+
+        <span>
+            AI TRUST SCORE
+        </span>
+
+        <strong>
+            {{ result.trust }}%
+        </strong>
+
+    </div>
+
+
+    {% if result.sentiment %}
+    <div>
+
+        <span>
+            OPINION / SENTIMENT
+        </span>
+
+        <strong>
+            {{ result.sentiment | capitalize }} <small style="font-size: 11px; color: #4361ee; font-weight: 600;">(BERT)</small>
+        </strong>
+
+    </div>
+    {% endif %}
+
+
+</div>
+
+
+<!-- =====================================================
+     EXPLANATION
+===================================================== -->
+
+<div
+    class="dashboard-card"
+    style="margin-top: 24px;"
+>
+
+    <span class="eyebrow">
+        ANALYSIS SUMMARY
+    </span>
+
+    <h2>
+        What the result means
+    </h2>
+
+
+    {% if result.status == "Fake" %}
+
+    <p>
+
+        The submitted review contains language patterns
+        that are more similar to suspicious/fake examples
+        learned by the machine learning model.
+
+    </p>
+
+    {% else %}
+
+    <p>
+
+        The submitted review contains language patterns
+        that are more similar to genuine examples
+        learned by the machine learning model.
+
+    </p>
+
+    {% endif %}
+
+
+    <p style="margin-top: 10px;">
+
+        <strong>
+            AI Trust Score:
+        </strong>
+
+        {{ result.trust }}%
+
+        — the model estimates the probability that
+        this review is genuine.
+
+    </p>
+
+
+    {% if result.sentiment %}
+    <p style="margin-top: 10px;">
+
+        <strong>
+            Opinion Mining:
+        </strong>
+
+        This genuine review expresses a
+        <strong>{{ result.sentiment }}</strong>
+        opinion about the product, based on sentiment
+        analysis of the review text.
+
+    </p>
+    {% endif %}
+
+
+    <p style="margin-top: 10px;">
+
+        <strong>
+            Important:
+        </strong>
+
+        This is an ML-based prediction from review text.
+        It does not independently verify the physical product,
+        serial number, IMEI, manufacturer records, or seller.
+
+    </p>
+
+</div>
+
+
+{% endif %}
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+
+        /* CHARACTER COUNT */
+
+        const reviewText =
+            document.getElementById("reviewText");
+
+        const charCount =
+            document.getElementById("charCount");
+
+
+        if (reviewText && charCount) {
+
+            function updateCharacterCount() {
+
+                charCount.textContent =
+                    reviewText.value.length;
+
+            }
+
+
+            reviewText.addEventListener(
+                "input",
+                updateCharacterCount
+            );
+
+
+            updateCharacterCount();
+
+        }
+
+
+        /* PROGRESS WIDTH */
+
+        document
+            .querySelectorAll("[data-width]")
+            .forEach(function (element) {
+
+                const value =
+                    Number(element.dataset.width) || 0;
+
+                element.style.width =
+                    Math.min(
+                        Math.max(value, 0),
+                        100
+                    ) + "%";
+
+            });
+
+
+        /* GRAPH HEIGHT */
+
+        document
+            .querySelectorAll("[data-height]")
+            .forEach(function (element) {
+
+                const value =
+                    Number(element.dataset.height) || 0;
+
+                element.style.height =
+                    Math.min(
+                        Math.max(value, 0),
+                        100
+                    ) + "%";
+
+            });
+
+    }
+
+);
+
+</script>
+
+
+{% endblock %}

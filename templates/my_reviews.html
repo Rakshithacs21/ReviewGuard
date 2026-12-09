@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="page-heading">
+
+    <div>
+
+        <span class="eyebrow">
+            YOUR ACCOUNT
+        </span>
+
+        <h1>
+            My Reviews
+        </h1>
+
+        <p>
+            Reviews you personally submitted for analysis.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="dashboard-card">
+
+
+{% if my_reviews %}
+
+
+<div class="table-container">
+
+<table>
+
+
+<thead>
+
+<tr>
+
+    <th>
+        PRODUCT
+    </th>
+
+    <th>
+        REVIEW
+    </th>
+
+    <th>
+        CLASSIFICATION
+    </th>
+
+    <th>
+        TRUST SCORE
+    </th>
+
+    <th>
+        OPINION
+    </th>
+
+    <th>
+        DATE
+    </th>
+
+</tr>
+
+</thead>
+
+
+<tbody>
+
+
+{% for item in my_reviews %}
+
+
+<tr>
+
+
+<td>
+
+    <strong>
+        {{ item.product }}
+    </strong>
+
+</td>
+
+
+<td class="review-text">
+
+    {{ item.review }}
+
+</td>
+
+
+<td>
+
+{% if item.status == "Fake" %}
+
+<span class="badge fake">
+    ● Fake
+</span>
+
+{% else %}
+
+<span class="badge genuine">
+    ● Genuine
+</span>
+
+{% endif %}
+
+</td>
+
+
+<td>
+
+<strong>
+    {{ item.trust }}%
+</strong>
+
+</td>
+
+
+<td>
+
+    {{ item.sentiment | default('—') | capitalize }}
+
+</td>
+
+
+<td>
+
+    {{ item.date }}
+
+</td>
+
+
+</tr>
+
+
+{% endfor %}
+
+
+</tbody>
+
+</table>
+
+</div>
+
+
+{% else %}
+
+
+<div class="empty-state">
+
+    <div>
+        ◷
+    </div>
+
+    <h3>
+        No reviews yet
+    </h3>
+
+    <p>
+        Your personal analysis history will appear here.
+    </p>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+
+{% endblock %}

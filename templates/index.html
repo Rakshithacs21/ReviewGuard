@@ -1,0 +1,342 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% set total = stats.get('total', 0) if stats else 0 %}
+{% set fake = stats.get('fake', 0) if stats else 0 %}
+{% set genuine = stats.get('genuine', 0) if stats else 0 %}
+{% set fake_percentage = stats.get('fake_percentage', 0) if stats else 0 %}
+{% set genuine_percentage = stats.get('genuine_percentage', 0) if stats else 0 %}
+
+<!-- PAGE HEADER -->
+
+<div class="page-heading">
+
+    <div>
+        <span class="eyebrow">OVERVIEW</span>
+
+        <h1>
+            Welcome back, {{ username|default('User') }} 👋
+        </h1>
+
+        <p>
+            Monitor suspicious reviews and protect customers
+            from misleading product information.
+        </p>
+    </div>
+
+    <a href="{{ url_for('analyze') }}" class="primary-button">
+        + Analyze Review
+    </a>
+
+</div>
+
+
+<!-- STATISTICS -->
+
+<div class="stats-grid">
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <div class="stat-icon blue">◉</div>
+            <span class="stat-label">TOTAL REVIEWS</span>
+        </div>
+
+        <h2>{{ total }}</h2>
+        <p>Reviews analyzed</p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <div class="stat-icon red">⚠</div>
+            <span class="stat-label">FAKE REVIEWS</span>
+        </div>
+
+        <h2>{{ fake }}</h2>
+
+        <p>
+            {{ fake_percentage }}% of total reviews
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <div class="stat-icon green">✓</div>
+            <span class="stat-label">GENUINE REVIEWS</span>
+        </div>
+
+        <h2>{{ genuine }}</h2>
+
+        <p>
+            {{ genuine_percentage }}% of total reviews
+        </p>
+
+    </div>
+
+
+    <div class="stat-card">
+
+        <div class="stat-top">
+            <div class="stat-icon purple">◈</div>
+            <span class="stat-label">AI ARCHITECTURE</span>
+        </div>
+
+        <h2>2-STAGE</h2>
+        <p>Logistic Reg (94.8%) + BERT</p>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN GRID -->
+
+<div class="dashboard-grid">
+
+    <!-- ANALYZE CARD -->
+
+    <div class="dashboard-card analyze-preview">
+
+        <div class="card-header">
+
+            <div>
+                <span class="eyebrow">QUICK ACTION</span>
+                <h2>Analyze a Product Review</h2>
+            </div>
+
+            <div class="mini-icon">✦</div>
+
+        </div>
+
+        <p class="card-description">
+            Use our machine learning engine to determine
+            whether a customer review is genuine or potentially fraudulent.
+        </p>
+
+        <div class="analysis-options">
+
+            <div class="analysis-feature">
+                <span>01</span>
+                Product Selection
+            </div>
+
+            <div class="analysis-feature">
+                <span>02</span>
+                Review Processing
+            </div>
+
+            <div class="analysis-feature">
+                <span>03</span>
+                ML Prediction
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('analyze') }}" class="primary-button full">
+            Start Analysis →
+        </a>
+
+    </div>
+
+
+    <!-- TRUST CARD -->
+
+    <div class="dashboard-card trust-card">
+
+        <div class="card-header">
+
+            <div>
+                <span class="eyebrow">TRUST MONITOR</span>
+                <h2>Review Quality</h2>
+            </div>
+
+            <span class="status-dot">● Live</span>
+
+        </div>
+
+
+        <div class="circles-row">
+
+            <div class="trust-circle"
+                 style="background: radial-gradient(circle at center, white 57%, transparent 58%), conic-gradient(#315efb 0deg, #315efb {{ genuine_percentage * 3.6 }}deg, #e9edf5 {{ genuine_percentage * 3.6 }}deg);">
+
+                <div>
+                    <strong>{{ genuine_percentage }}%</strong>
+                    <span>Genuine</span>
+                </div>
+
+            </div>
+
+            <div class="trust-circle"
+                 style="background: radial-gradient(circle at center, white 57%, transparent 58%), conic-gradient(#ff5c5c 0deg, #ff5c5c {{ fake_percentage * 3.6 }}deg, #e9edf5 {{ fake_percentage * 3.6 }}deg);">
+
+                <div>
+                    <strong>{{ fake_percentage }}%</strong>
+                    <span>Fake</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="progress-item">
+
+            <div>
+                <span>Genuine Reviews</span>
+                <strong>{{ genuine_percentage }}%</strong>
+            </div>
+
+            <div class="progress">
+                <div data-width="{{ genuine_percentage }}"></div>
+            </div>
+
+        </div>
+
+
+        <div class="progress-item">
+
+            <div>
+                <span>Fake Reviews</span>
+                <strong>{{ fake_percentage }}%</strong>
+            </div>
+
+            <div class="progress fake-progress">
+                <div data-width="{{ fake_percentage }}"></div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RECENT REVIEWS -->
+
+<div class="dashboard-card recent-card">
+
+    <div class="card-header">
+
+        <div>
+            <span class="eyebrow">ACTIVITY</span>
+            <h2>Recent Review Analysis</h2>
+        </div>
+
+        <a href="{{ url_for('history') }}" class="text-link">
+            View all →
+        </a>
+
+    </div>
+
+
+    {% if recent_reviews %}
+
+    <div class="table-container">
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>PRODUCT</th>
+                    <th>REVIEW</th>
+                    <th>STATUS</th>
+                    <th>TRUST SCORE</th>
+                    <th>DATE</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+            {% for item in recent_reviews %}
+
+                {% set review = item.review|default('', true) %}
+
+                <tr>
+
+                    <td>
+                        <strong>
+                            {{ item.product|default('Unknown Product') }}
+                        </strong>
+                    </td>
+
+                    <td class="review-text">
+                        {{ review[:70] }}
+                        {% if review|length > 70 %}...{% endif %}
+                    </td>
+
+                    <td>
+
+                        {% if item.prediction|default('Genuine') == "Fake" %}
+
+                            <span class="badge fake">
+                                ● Fake
+                            </span>
+
+                        {% else %}
+
+                            <span class="badge genuine">
+                                ● Genuine
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ item.trust|default(0) }}%
+                        </strong>
+                    </td>
+
+                    <td>
+                        {{ item.date|default('N/A') }}
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+    {% else %}
+
+    <div class="empty-state">
+
+        <div>◷</div>
+
+        <h3>No reviews analyzed yet</h3>
+
+        <p>
+            Start your first analysis to see activity here.
+        </p>
+
+        <a href="{{ url_for('analyze') }}" class="primary-button">
+            Analyze First Review
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+
+<script>
+document.querySelectorAll("[data-width]").forEach(function (element) {
+    const value = Number(element.dataset.width) || 0;
+    element.style.width = Math.min(Math.max(value, 0), 100) + "%";
+});
+</script>
+
+{% endblock %}

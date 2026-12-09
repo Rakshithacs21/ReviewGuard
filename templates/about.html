@@ -1,0 +1,189 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <div>
+
+        <span class="eyebrow">
+            PROJECT INFORMATION
+        </span>
+
+        <h1>About ReviewGuard</h1>
+
+        <p>
+            AI-powered product review monitoring, opinion mining, and detection.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="about-hero">
+
+    <div class="about-icon">
+        🛡
+    </div>
+
+    <div>
+
+        <span class="eyebrow">
+            FINAL YEAR PROJECT
+        </span>
+
+        <h2>
+            Fake Product Review Monitoring
+            & Removal Using Opinion Mining
+        </h2>
+
+        <p>
+            ReviewGuard is a machine learning based system
+            designed to identify potentially fraudulent product
+            reviews, understand the genuine opinion behind real
+            reviews, and help users make more informed purchasing
+            decisions.
+        </p>
+
+    </div>
+
+</div>
+
+
+<div class="about-grid">
+
+
+    <div class="dashboard-card">
+
+        <div class="about-number">
+            01
+        </div>
+
+        <h2>TF-IDF + Style Features</h2>
+
+        <p>
+            Term Frequency-Inverse Document Frequency converts
+            review text into numerical features. These are combined
+            with additional style-based features (capitalization
+            ratio, exclamation mark count) to catch obvious spam-style
+            fake reviews that pure word patterns can miss.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <div class="about-number">
+            02
+        </div>
+
+        <h2>Logistic Regression</h2>
+
+        <p>
+            The classification model analyzes extracted text and
+            style features and predicts whether a review belongs to
+            the fake or genuine category, trained and evaluated on
+            a labeled dataset of ~40,000 real and computer-generated
+            reviews.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <div class="about-number">
+            03
+        </div>
+
+        <h2>Opinion Mining</h2>
+
+        <p>
+            A separate sentiment analysis model classifies genuine
+            reviews as positive, negative, or neutral. It only runs
+            on reviews already confirmed genuine, since analyzing
+            the opinion of a fake review carries no meaning.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <div class="about-number">
+            04
+        </div>
+
+        <h2>Trust Score</h2>
+
+        <p>
+            A confidence-based score provides an easy-to-understand
+            representation of the prediction outcome, calculated
+            from the model's genuine-vs-fake probability.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <div class="about-number">
+            05
+        </div>
+
+        <h2>Secure Authentication</h2>
+
+        <p>
+            User accounts are stored in a relational SQLite database,
+            with passwords hashed (never stored in plain text).
+            Reviews submitted by each user are linked to their
+            account through a foreign key relationship.
+        </p>
+
+    </div>
+
+
+    <div class="dashboard-card">
+
+        <div class="about-number">
+            06
+        </div>
+
+        <h2>Hybrid Detection</h2>
+
+        <p>
+            Beyond the ML model, a rule-based check flags reviews
+            with excessive capitalization or exclamation marks as
+            suspicious — combining machine learning with traditional
+            spam-filtering logic for more reliable results.
+        </p>
+
+    </div>
+
+
+</div>
+
+
+<div class="dashboard-card objective-card">
+
+    <span class="eyebrow">
+        OBJECTIVE
+    </span>
+
+    <h2>Making Online Reviews More Trustworthy</h2>
+
+    <p>
+        Online reviews have a significant influence on purchasing
+        decisions. Fake or misleading reviews can affect customer
+        trust and product reputation. ReviewGuard aims to provide
+        an intelligent, hybrid mechanism for identifying suspicious
+        reviews and understanding genuine customer opinion, using
+        machine learning, opinion mining, and rule-based safety
+        checks working together.
+    </p>
+
+</div>
+
+{% endblock %}
